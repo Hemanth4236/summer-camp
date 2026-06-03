@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gender Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <section class="page-shell">
+    <div class="card">
+      <div class="hero">
+        <h1>Gender Detector</h1>
+        <p>Enter a name and get a predicted gender using the trained model.</p>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <form class="form" method="post" action="/predict">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Type a name..." value="{{ name|default('') }}" autocomplete="off" autofocus>
+        <button type="submit" class="button">Predict Gender</button>
+      </form>
+
+      {% if prediction %}
+      <div class="result-card result-card--{{ prediction|lower }}">
+        <h2>Prediction</h2>
+        <div class="result-row">
+          <span class="result-label">Name</span>
+          <span class="result-value">{{ name }}</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Predicted Gender</span>
+          <span class="result-value result-value--highlight result-value--{{ prediction|lower }}">{{ prediction }}</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</body>
+</html>
